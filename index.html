@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MediConnect - Smart Healthcare Navigation Platform for Pakistan">
+<title>MediConnect – Smart Healthcare Navigation Platform</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== LOGIN / REGISTER SCREEN ===== -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo"><i class="fa-solid fa-heart-pulse"></i> MediConnect</div>
+    <p class="auth-tag">آپ کی صحت، ہماری اولین ترجیح ہے</p>
+    <div class="auth-tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Register</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <input type="text" id="loginUser" placeholder="Username" required>
+      <input type="password" id="loginPass" placeholder="Password" required>
+      <button type="submit" class="btn btn-primary full">Login</button>
+    </form>
+    <form id="registerForm" class="auth-form" style="display:none;">
+      <input type="text" id="regName" placeholder="Full Name" required>
+      <input type="text" id="regUser" placeholder="Choose Username" required>
+      <input type="email" id="regEmail" placeholder="Email" required>
+      <input type="password" id="regPass" placeholder="Password" required>
+      <button type="submit" class="btn btn-primary full">Create Account</button>
+    </form>
+    <p class="auth-note"><i class="fa-solid fa-lock"></i> Your health data is private & stored only in your account.</p>
+    <a href="#" id="doctorLoginLink" class="doctor-link"><i class="fa-solid fa-user-doctor"></i> Doctor Portal Login</a>
+  </div>
+</div>
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo"><i class="fa-solid fa-heart-pulse"></i><span>MediConnect</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#appointment">Appointment</a></li>
+      <li><a href="#reminders">Reminders</a></li>
+      <li><a href="#emergency" class="emergency-nav">Emergency</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button id="themeToggle" class="ctrl-btn" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+      <div class="nav-user">
+        <span id="userBadge"><i class="fa-solid fa-circle-user"></i> <span id="userName">Guest</span></span>
+        <button id="logoutBtn" class="btn-mini"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+      <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+    </div>
+  </div>
+</nav>
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-star"></i> #1 Healthcare Platform in Pakistan</div>
+    <h1>Smart Healthcare Navigation</h1>
+    <p class="urdu-text">آپ کی صحت، ہماری اولین ترجیح ہے</p>
+    <p class="hero-subtitle">Access hospitals, book appointments with real doctors, set working medicine alarms, and get emergency help — all in one secure platform.</p>
+    <div class="hero-buttons">
+      <a href="#appointment" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+      <a href="#services" class="btn btn-secondary"><i class="fa-solid fa-circle-info"></i> Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><i class="fa-solid fa-user-doctor"></i><span>500+</span><small>Doctors</small></div>
+      <div class="stat"><i class="fa-solid fa-hospital"></i><span>100+</span><small>Hospitals</small></div>
+      <div class="stat"><i class="fa-solid fa-heart"></i><span>10k+</span><small>Patients</small></div>
+      <div class="stat"><i class="fa-solid fa-shield-halved"></i><span>100%</span><small>Secure</small></div>
+    </div>
+  </div>
+</section>
+<!-- ===== SERVICES ===== -->
+<section id="services" class="services">
+  <div class="container">
+    <h2 class="section-title">Our Core Services</h2>
+    <p class="services-subtitle">Click any card to fully explore its features.</p>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+<!-- ===== DOCTORS ===== -->
+<section id="doctors" class="doctors-section">
+  <div class="container">
+    <h2 class="section-title">Our Pakistani Doctors</h2>
+    <p class="services-subtitle">Verified specialists. Search, filter, and select a doctor to book your slot.</p>
+    <div class="doctor-search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="doctorSearch" placeholder="Search doctors by name or specialty...">
+      <select id="specialtyFilter">
+        <option value="">All Specialties</option>
+        <option value="Cardiologist">Cardiologist</option>
+        <option value="Dermatologist">Dermatologist</option>
+        <option value="General Physician">General Physician</option>
+        <option value="Pediatrician">Pediatrician</option>
+        <option value="Orthopedic">Orthopedic</option>
+        <option value="Gynecologist">Gynecologist</option>
+      </select>
+    </div>
+    <div class="doctors-grid" id="doctorsGrid"></div>
+  </div>
+</section>
+<!-- ===== DASHBOARD ===== -->
+<section id="dashboard" class="dashboard-section">
+  <div class="container">
+    <h2 class="section-title">Patient Dashboard</h2>
+    <p class="services-subtitle">Your personal health overview — private and secure.</p>
+    <div class="dashboard-stats">
+      <div class="dash-stat-card"><i class="fa-solid fa-calendar-check"></i><div><span id="totalAppointments">0</span><small>Total Appointments</small></div></div>
+      <div class="dash-stat-card"><i class="fa-solid fa-pills"></i><div><span id="totalReminders">0</span><small>Active Reminders</small></div></div>
+      <div class="dash-stat-card"><i class="fa-solid fa-check-circle"></i><div><span id="acceptedApps">0</span><small>Confirmed</small></div></div>
+      <div class="dash-stat-card"><i class="fa-solid fa-clock"></i><div><span id="pendingApps">0</span><small>Pending</small></div></div>
+    </div>
+  </div>
+</section>
+<!-- ===== APPOINTMENT ===== -->
+<section id="appointment" class="appointment-section">
+  <div class="container">
+    <h2 class="section-title">Book an Appointment</h2>
+    <div class="form-container">
+      <form id="appointmentForm">
+        <div class="form-group"><label><i class="fa-solid fa-user"></i> Patient Name</label><input type="text" id="appName" required></div>
+        <div class="form-group"><label><i class="fa-solid fa-phone"></i> Phone</label><input type="tel" id="appPhone" required></div>
+        <div class="form-group"><label><i class="fa-solid fa-user-doctor"></i> Select Doctor</label><select id="appDoctor" required></select></div>
+        <div class="form-group"><label><i class="fa-solid fa-calendar"></i> Date</label><input type="date" id="appDate" required><small id="dateError" class="err">Past dates not allowed.</small></div>
+        <div class="form-group"><label><i class="fa-solid fa-clock"></i> Time Slot</label><select id="appTime" required></select></div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Booking to Doctor</button>
+      </form>
+      <div class="form-image"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80" alt="Doctor"></div>
+    </div>
+    <div id="appointmentList" class="data-display"></div>
+  </div>
+</section>
+<!-- ===== REMINDERS ===== -->
+<section id="reminders" class="reminders-section">
+  <div class="container">
+    <h2 class="section-title">Medicine Reminders</h2>
+    <div class="form-container reverse">
+      <div class="form-image"><img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=800&q=80" alt="Medicine"></div>
+      <form id="reminderForm">
+        <div class="form-group"><label><i class="fa-solid fa-capsules"></i> Medicine Name</label><input type="text" id="medName" required placeholder="e.g., Panadol"></div>
+        <div class="form-group"><label><i class="fa-solid fa-clock"></i> Alarm Time</label><input type="time" id="medTime" required></div>
+        <div class="form-group"><label><i class="fa-solid fa-repeat"></i> Frequency</label><select id="medFreq" required><option>Once Daily</option><option>Twice Daily</option><option>Three Times Daily</option></select></div>
+        <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-bell"></i> Set Working Alarm</button>
+      </form>
+    </div>
+    <div id="reminderList" class="data-display"></div>
+  </div>
+</section>
+<!-- ===== EMERGENCY ===== -->
+<section id="emergency" class="emergency-section">
+  <div class="container">
+    <h2 class="section-title">Emergency Services</h2>
+    <p class="emergency-subtitle">One-tap calling to Pakistan's trusted ambulance services.</p>
+    <div class="emergency-grid" id="emergencyGrid"></div>
+  </div>
+</section>
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="newsletter-content"><i class="fa-solid fa-envelope-open-text"></i><h2>Weekly Health Tips</h2><p>Subscribe for verified medical advice.</p></div>
+      <form class="newsletter-form" id="newsletterForm">
+        <div class="newsletter-input-group"><input type="email" id="newsEmail" required placeholder="Your email"><button type="submit" class="btn btn-primary">Subscribe</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-item"><i class="fa-solid fa-phone"></i><div><h4>Phone</h4><p>03XXXXXXXXXXX</p></div></div>
+        <div class="info-item"><i class="fa-solid fa-envelope"></i><div><h4>Email</h4><p>rafianaawaz@gmail.com</p></div></div>
+        <div class="info-item"><i class="fa-solid fa-location-dot"></i><div><h4>Location</h4><p>Multan, Punjab, Pakistan</p></div></div>
+        <div class="info-item"><i class="fa-solid fa-circle-check"></i><div><h4>Delivery</h4><p>Messages open your email app automatically.</p></div></div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="contactName" placeholder="Your Name" required>
+        <input type="email" id="contactEmail" placeholder="Your Email" required>
+        <textarea id="contactMessage" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Real Email</button>
+      </form>
+    </div>
+    <div id="contactMessageList"></div>
+  </div>
+</section>
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container footer-content">
+    <div class="footer-logo"><i class="fa-solid fa-heart-pulse"></i> MediConnect</div>
+    <p>&copy; 2026 MediConnect. All rights reserved. | Made with ❤️ for Pakistan</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://wa.me/920000000000" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+<!-- ===== MODALS ===== -->
+<div id="serviceModal" class="modal"><div class="modal-content service-modal-content"><span class="close-modal">&times;</span><div id="modalDynamicContent"></div></div></div>
+<div id="emergencyModal" class="modal"><div class="modal-content emergency-modal-content"><span class="close-modal">&times;</span><i class="fa-solid fa-phone-volume modal-icon"></i><h2 id="modalServiceName"></h2><p class="modal-number" id="modalNumber"></p><p>Tap to dial on your phone.</p><div class="modal-buttons"><a id="dialBtn" href="#" class="btn btn-danger"><i class="fa-solid fa-phone"></i> Dial Now</a><button class="btn btn-secondary" onclick="copyNumber()"><i class="fa-solid fa-copy"></i> Copy</button></div></div></div>
+<div id="doctorPortal" class="modal"><div class="modal-content service-modal-content"><span class="close-modal">&times;</span><h2><i class="fa-solid fa-user-doctor"></i> Doctor Portal</h2><div id="doctorRequests"></div></div></div>
+<div id="doctorLoginModal" class="modal">
+  <div class="modal-content emergency-modal-content">
+    <span class="close-modal" onclick="document.getElementById('doctorLoginModal').style.display='none'">&times;</span>
+    <h2><i class="fa-solid fa-user-doctor"></i> Doctor Portal Login</h2>
+    <p style="color:var(--gray); margin-bottom:20px;">Select your profile to view your appointments.</p>
+    <div style="text-align:left; margin-bottom:15px;">
+      <label style="font-weight:600; display:block; margin-bottom:5px;">Select Doctor:</label>
+      <select id="doctorSelect" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); font-size:1rem; background:var(--bg); color:var(--text);"></select>
+    </div>
+    <div style="text-align:left; margin-bottom:20px;">
+      <label style="font-weight:600; display:block; margin-bottom:5px;">Password:</label>
+      <input type="password" id="doctorPass" placeholder="Enter password (doc123)" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); font-size:1rem; background:var(--bg); color:var(--text);">
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="verifyDoctorLogin()">
+      <i class="fa-solid fa-right-to-bracket"></i> Login to Portal
+    </button>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="script.js"></script>
+</body>
+</html>
